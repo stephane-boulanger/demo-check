@@ -1,5 +1,7 @@
 # Demo Check
 
+![A page that looks fine on a laptop and is cut off on a phone](docs/share.png)
+
 **Your demo works on your laptop. What does the first visitor see?**
 
 Demo Check is a skill for coding agents. Give it a link. A script opens the page in the Chrome and Safari engines, at phone
