@@ -2,8 +2,8 @@
 
 **Your demo works on your laptop. What does the first visitor see?**
 
-Demo Check is a skill for coding agents. Give it a link. Your agent opens the page in the Chrome and Safari engines, on a
-phone and a laptop, uses it like a visitor, and tells you: **ready to share**, or **fix first**.
+Demo Check is a skill for coding agents. Give it a link. A script opens the page in the Chrome and Safari engines, at phone
+and laptop size. Then your agent uses it like a visitor and tells you: **ready to share**, or **fix first**.
 
 ```text
 > Use demo-check on https://my-demo.example before I share it
@@ -30,7 +30,7 @@ Or copy `skills/demo-check` into the skills folder of your agent. No API key: it
 | Small fields that make Safari zoom on iPhone | What happens after a wrong answer or an empty field? |
 | Dead links, missing share image or title | Is anything cut, hidden or overlapping? |
 
-The script also works alone, for example in CI. It exits with 1 when it finds something:
+From a copy of this repository, the script also works alone, for example in CI. It exits with 1 when it finds something:
 
 ```bash
 node skills/demo-check/scripts/check.js https://my-demo.example report
@@ -38,7 +38,8 @@ node skills/demo-check/scripts/check.js https://my-demo.example report
 
 ## Does it work?
 
-One test page has seven planted problems: the script finds all seven. A clean page gives no false alarm. Run it with
+One test page has seven planted problems: the script finds all seven. Clean pages, slow pages and
+pages with hidden overflow are tested too, to avoid false alarms. Run it with
 `npm install && npx playwright install webkit chromium && npm test`.
 
 It uses an emulated phone, so keep a real one for the last look.

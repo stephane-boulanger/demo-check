@@ -14,14 +14,15 @@ Two passes: a script finds what code can find, then you use the page like a visi
 node <this skill's folder>/scripts/check.js <url> <output folder>
 ```
 
-Use a folder outside the project, or one that git ignores. Exit code 0: nothing found. 1: problems listed. 2: the check did
-not run, so say that and stop. If Playwright or a browser is missing, show the install command and ask before running it.
+Use a folder outside the project, or one that git ignores. Exit code 0: nothing found. 1: problems listed, including a
+page that does not open. 2: the check itself did not run, so say that and stop. If Playwright or a browser is missing, show the install command and ask before running it.
 
 Then open the four screenshots. Look for text on top of text, cut words, empty areas and a main button below the first screen.
 
 ## 2. Use the page
 
-Work in the Safari engine at phone size first: that is where demos break most quietly.
+Use the browser tool you have: `playwright-cli`, a Playwright MCP server, or a short Playwright script. Work in the Safari
+engine at phone size, where demos break most quietly. Then repeat step 2 in Chrome at laptop size.
 
 1. Say in one sentence what the page is for, from the first screen only. If you cannot, that is a finding.
 2. Do the main action, the one the biggest button offers. Check that the result appears on screen.

@@ -12,6 +12,7 @@ let server, origin;
 before(async () => {
   server = createServer(async (req, res) => {
     if (req.url === "/ok.png" || req.url === "/favicon.ico") return res.writeHead(200, { "content-type": "image/png" }).end(DOT);
+    if (req.url === "/never.png") return;
     const app = req.url.startsWith("/app");
     try {
       const html = await readFile(new URL(`./fixtures${app ? "/app.html" : req.url}`, import.meta.url), "utf8");
@@ -23,7 +24,10 @@ before(async () => {
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
   origin = `http://127.0.0.1:${server.address().port}`;
 });
-after(() => server.close());
+after(() => {
+  server.closeAllConnections();
+  server.close();
+});
 
 const folder = () => mkdtemp(join(tmpdir(), "demo-check-"));
 
@@ -40,7 +44,21 @@ test("every planted problem is found, and nothing else", async () => {
     ["broken image", "dead link", "iPhone zoom", "no title", "script error", "share image", "sideways scroll"].sort(),
   );
   assert.deepEqual(problems.find((p) => p.kind === "iPhone zoom").where.sort(), ["chrome, phone", "safari, phone"]);
+  assert.equal(problems.find((p) => p.kind === "sideways scroll").where.length, 4);
+  assert.equal(problems.find((p) => p.kind === "script error").where.length, 4);
   assert.match(report({ url: origin, problems, skipped: [] }), /7 found/);
+});
+
+test("hidden overflow is no alarm, a broken image far down and an unknown site are", async () => {
+  const { problems } = await check(`${origin}/tricky.html`, await folder());
+  assert.deepEqual(problems.map((p) => p.kind).sort(), ["broken image", "dead link"]);
+});
+
+test("a page that never finishes loading is still checked", async () => {
+  const { problems, skipped } = await check(`${origin}/slow.html`, await folder());
+  assert.deepEqual(problems.map((p) => p.kind), ["slow page"]);
+  assert.equal(problems[0].where.length, 4);
+  assert.ok(skipped.every((s) => s.startsWith("screenshot (safari")));
 });
 
 test("an app page served with a 404 is not called a dead link", async () => {
@@ -54,6 +72,5 @@ test("a server that is down is reported, not hidden", async () => {
   const { port } = closed.address();
   await new Promise((done) => closed.close(done));
   const { problems } = await check(`http://127.0.0.1:${port}/`, await folder());
-  assert.ok(problems.every((p) => p.kind === "does not load" || p.kind === "failed request"));
-  assert.ok(problems.some((p) => p.kind === "does not load"));
+  assert.deepEqual(problems.map((p) => p.kind), ["does not open"]);
 });

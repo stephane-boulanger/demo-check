@@ -6,6 +6,6 @@
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test test/*.test.js" },
+  "scripts": { "test": "node --test --test-timeout=60000 test/*.test.js" },
   "devDependencies": { "playwright": "1.66.0" }
 }
