@@ -1,0 +1,11 @@
+{
+  "name": "demo-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A skill for coding agents: try a web page like a first visitor, in Chrome and Safari engines, on a phone and a laptop.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "devDependencies": { "playwright": "1.66.0" }
+}
